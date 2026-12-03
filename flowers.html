@@ -19,31 +19,11 @@
 
   <div class="wrapper">
     <h2 class="question">Tặng hoa cho Trònnn</h2>
-    <p class="sub">Bó hoa màu trắng, cẩm tú cầu xanh nước biển màu Cinderella, hoa hồng trắng, lá bạch đàn, nơ trắng to. Bấm nút để bó hoa nở ra, bấm vào từng bông hoa để xem nó rung rinh nhé.</p>
-    <p class="score">Đã nở: <span id="bloomCount">0</span> / 7 bông</p>
+    <p class="sub">Bó hoa màu trắng, cẩm tú cầu xanh nước biển màu Cinderella, hoa hồng trắng, lá bạch đàn, nơ trắng to. Bấm nút để bó hoa được vẽ dần từng nét, như trong video “Bouquet animation” của jessestewart. Bấm vào từng bông hoa để xem nó rung rinh nhé.</p>
+    <p class="score">Đã nở: <span id="bloomCount">0</span> / 6 bông</p>
 
-    <div class="bouquet-scene" id="scene">
-      <div class="bq-stem s1"></div>
-      <div class="bq-stem s2"></div>
-      <div class="bq-stem s3"></div>
-      <div class="bq-head bq-hydrangea h1"></div>
-      <div class="bq-head bq-hydrangea h2"></div>
-      <div class="bq-head bq-hydrangea h3"></div>
-      <div class="bq-head bq-rose r1"></div>
-      <div class="bq-head bq-rose r2"></div>
-      <div class="bq-head bq-rose r3"></div>
-      <div class="bq-head bq-rose r4"></div>
-      <div class="bq-wrap"></div>
-      <div class="bq-ribbon rb1"></div>
-      <div class="bq-ribbon rb2"></div>
-      <div class="bq-ribbon rb3"></div>
-      <div class="bq-bow">
-        <span class="loop left"></span>
-        <span class="loop right"></span>
-        <span class="knot"></span>
-        <span class="tail left"></span>
-        <span class="tail right"></span>
-      </div>
+    <div class="bouquet-svg-wrap">
+      <svg id="bouquetSvg" viewBox="0 0 518 744" aria-label="Bó hoa tặng Trònnn"></svg>
     </div>
 
     <button class="yes-btn" id="giftBtn">Tặng hoa cho Trònnn 💐</button>
@@ -57,119 +37,147 @@
 
   <script src="effects.js"></script>
   <script>
-    const scene = document.getElementById("scene");
+    const svg = document.getElementById("bouquetSvg");
+    const NS = "http://www.w3.org/2000/svg";
     const giftBtn = document.getElementById("giftBtn");
     const bloomCountEl = document.getElementById("bloomCount");
     const flowerMsg = document.getElementById("flowerMsg");
-    const heads = scene.querySelectorAll(".bq-head");
     let bloomed = 0;
     let started = false;
 
-    const blues = ["#6ea8dd", "#7fb3e0", "#8fb8e8", "#a8c8e8"];
+    function el(name, attrs) {
+      const e = document.createElementNS(NS, name);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      return e;
+    }
 
-    // Cẩm tú cầu: nhiều bông nhỏ xếp thành vòm, mỗi bông 4 cánh
-    scene.querySelectorAll(".bq-hydrangea").forEach(head => {
-      const positions = [];
-      for (let ring = 0; ring < 3; ring++) {
-        const count = 5 + ring * 3;
-        const radius = 18 + ring * 24;
-        for (let i = 0; i < count; i++) {
-          const angle = (i / count) * Math.PI * 2 + ring * 0.5;
-          positions.push({
-            x: 85 + Math.cos(angle) * radius,
-            y: 62 + Math.sin(angle) * radius * 0.75,
-            size: 26 - ring * 3
-          });
-        }
-      }
-      positions.push({ x: 85, y: 62, size: 28 });
-      positions.forEach((p, idx) => {
-        const floret = document.createElement("div");
-        floret.className = "floret";
-        floret.style.left = (p.x - p.size / 2) + "px";
-        floret.style.top = (p.y - p.size / 2) + "px";
-        floret.style.width = p.size + "px";
-        floret.style.height = p.size + "px";
-        for (let k = 0; k < 4; k++) {
-          const petal = document.createElement("i");
-          petal.style.background = "linear-gradient(to top, " + blues[idx % blues.length] + ", #c3d9ef)";
-          petal.style.transform = "rotate(" + (k * 90) + "deg) translateY(-7px)";
-          floret.appendChild(petal);
-        }
-        const center = document.createElement("b");
-        floret.appendChild(center);
-        head.appendChild(floret);
+    // Một cánh hoa: đường cong khép kín từ tâm ra đầu cánh rồi về tâm
+    function petalPath(cx, cy, angleDeg, len, wid) {
+      const a = angleDeg * Math.PI / 180;
+      const p = a + Math.PI / 2;
+      const tipX = cx + Math.cos(a) * len, tipY = cy + Math.sin(a) * len;
+      const c1x = cx + Math.cos(a) * len * 0.55 + Math.cos(p) * wid;
+      const c1y = cy + Math.sin(a) * len * 0.55 + Math.sin(p) * wid;
+      const c2x = cx + Math.cos(a) * len * 0.55 - Math.cos(p) * wid;
+      const c2y = cy + Math.sin(a) * len * 0.55 - Math.sin(p) * wid;
+      return "M " + cx + " " + cy +
+        " Q " + c1x.toFixed(1) + " " + c1y.toFixed(1) + " " + tipX.toFixed(1) + " " + tipY.toFixed(1) +
+        " Q " + c2x.toFixed(1) + " " + c2y.toFixed(1) + " " + cx + " " + cy + " Z";
+    }
+
+    // 6 bông hoa: 3 cẩm tú cầu xanh biển, 3 hồng trắng
+    const flowers = [
+      { cx: 150, cy: 180, petals: 12, len: 62, wid: 20, fill: "#8fb8e8", stroke: "#5b93cc", kind: "hydrangea" },
+      { cx: 262, cy: 118, petals: 12, len: 66, wid: 21, fill: "#7fb3e0", stroke: "#4f8ac2", kind: "hydrangea" },
+      { cx: 372, cy: 182, petals: 12, len: 62, wid: 20, fill: "#a8c8e8", stroke: "#6ea8dd", kind: "hydrangea" },
+      { cx: 178, cy: 312, petals: 9, len: 52, wid: 18, fill: "#fffdf5", stroke: "#d8cfa8", kind: "rose" },
+      { cx: 340, cy: 312, petals: 9, len: 52, wid: 18, fill: "#fffdf5", stroke: "#d8cfa8", kind: "rose" },
+      { cx: 259, cy: 392, petals: 9, len: 56, wid: 19, fill: "#fdf6e3", stroke: "#d8cfa8", kind: "rose" }
+    ];
+
+    const stemLayer = el("g", { id: "stems" });
+    const leafLayer = el("g", { id: "leaves" });
+    const flowerLayer = el("g", { id: "flowers" });
+    svg.appendChild(stemLayer);
+    svg.appendChild(leafLayer);
+    svg.appendChild(flowerLayer);
+
+    flowers.forEach((f, fi) => {
+      // Cành: từ bông hoa cong xuống, chụm vào giấy gói
+      const midX = (f.cx + 259) / 2 + (f.cx < 259 ? -14 : 14);
+      const stem = el("path", {
+        d: "M " + f.cx + " " + (f.cy + 10) + " Q " + midX + " 480 259 660",
+        fill: "none", stroke: "#5a9e6f", "stroke-width": 4, "stroke-linecap": "round",
+        class: "stem-path"
       });
-    });
+      stem.style.setProperty("--d", (0.2 + fi * 0.15) + "s");
+      stemLayer.appendChild(stem);
 
-    // Hồng trắng: 3 lớp cánh xoáy quanh tâm vàng nhạt
-    scene.querySelectorAll(".bq-rose").forEach(head => {
-      for (let layer = 0; layer < 2; layer++) {
-        const count = layer === 0 ? 5 : 4;
-        for (let i = 0; i < count; i++) {
-          const petal = document.createElement("span");
-          petal.className = "rose-petal " + (layer === 0 ? "outer" : "mid");
-          petal.style.transform = "rotate(" + (i * (360 / count) + layer * 30) + "deg) translateY(-12px)";
-          head.appendChild(petal);
-        }
+      // Lá bạch đàn dọc cành
+      for (let li = 0; li < 3; li++) {
+        const t = 0.35 + li * 0.2;
+        const lx = f.cx + (259 - f.cx) * t + (li % 2 === 0 ? -16 : 16);
+        const ly = f.cy + (660 - f.cy) * t;
+        const leaf = el("ellipse", {
+          cx: lx, cy: ly, rx: 14, ry: 9,
+          fill: "#a8bfb0", stroke: "#8aa892", "stroke-width": 1,
+          class: "leaf-shape", transform: "rotate(" + (li % 2 === 0 ? -30 : 30) + " " + lx + " " + ly + ")"
+        });
+        leaf.style.setProperty("--d", (0.8 + fi * 0.15 + li * 0.1) + "s");
+        leafLayer.appendChild(leaf);
       }
-      const center = document.createElement("span");
-      center.className = "rose-center";
-      head.appendChild(center);
-    });
 
-    // Lá bạch đàn dọc theo cành
-    [[90, 18], [130, 30], [170, 16], [210, 32], [250, 18]].forEach(([top, left]) => {
-      const leaf = document.createElement("span");
-      leaf.className = "bq-leaf";
-      leaf.style.top = top + "px";
-      leaf.style.left = left + "px";
-      scene.appendChild(leaf);
-    });
-    [[90, 18], [130, 30], [170, 16], [210, 32], [250, 18]].forEach(([top, right]) => {
-      const leaf = document.createElement("span");
-      leaf.className = "bq-leaf";
-      leaf.style.top = top + "px";
-      leaf.style.right = right + "px";
-      scene.appendChild(leaf);
-    });
-
-    // Đốm sáng lấp lánh quanh hoa
-    [[60, 120], [90, 300], [140, 40], [170, 340], [110, 200]].forEach(([top, left], i) => {
-      const s = document.createElement("span");
-      s.className = "sparkle";
-      s.style.top = top + "px";
-      s.style.left = left + "px";
-      s.style.animationDelay = (i * 0.4) + "s";
-      scene.appendChild(s);
-    });
-
-    // Bấm vào một bông hoa thì bông đó rung và bay tim
-    heads.forEach(h => {
-      h.addEventListener("click", () => {
-        h.classList.remove("shake");
-        void h.offsetWidth;
-        h.classList.add("shake");
+      // Bông hoa: các cánh vẽ lần lượt quanh tâm
+      const g = el("g", { class: "flower-head", "data-index": fi });
+      const blues = ["#6ea8dd", "#7fb3e0", "#8fb8e8", "#a8c8e8", "#c3d9ef"];
+      for (let i = 0; i < f.petals; i++) {
+        const angle = (360 / f.petals) * i;
+        const fill = f.kind === "hydrangea" ? blues[i % blues.length] : f.fill;
+        const petal = el("path", {
+          d: petalPath(f.cx, f.cy, angle, f.len, f.wid),
+          fill: fill, stroke: f.stroke, "stroke-width": 2.5, "stroke-linejoin": "round",
+          class: "petal-path"
+        });
+        petal.style.setProperty("--d", (1.1 + fi * 0.35 + i * 0.06) + "s");
+        g.appendChild(petal);
+      }
+      // Tâm hoa
+      const center = el("circle", {
+        cx: f.cx, cy: f.cy, r: f.kind === "hydrangea" ? 10 : 12,
+        fill: f.kind === "hydrangea" ? "#ffffff" : "#e8c96a",
+        stroke: f.stroke, "stroke-width": 2, class: "petal-path"
+      });
+      center.style.setProperty("--d", (1.1 + fi * 0.35 + f.petals * 0.06) + "s");
+      g.appendChild(center);
+      g.addEventListener("click", () => {
+        g.classList.remove("shake");
+        void g.getBoundingClientRect();
+        g.classList.add("shake");
         burstHearts();
       });
+      flowerLayer.appendChild(g);
     });
+
+    // Giấy gói trắng
+    const wrap = el("g", { id: "wrap", class: "wrap-group" });
+    wrap.appendChild(el("polygon", {
+      points: "128,498 390,498 340,724 178,724",
+      fill: "#ffffff", stroke: "#e0e0e0", "stroke-width": 2, "stroke-linejoin": "round"
+    }));
+    wrap.appendChild(el("path", { d: "M 200 498 L 232 724", fill: "none", stroke: "#eeeeee", "stroke-width": 2 }));
+    wrap.appendChild(el("path", { d: "M 318 498 L 286 724", fill: "none", stroke: "#eeeeee", "stroke-width": 2 }));
+    svg.appendChild(wrap);
+
+    // Ruy băng xanh nhạt buông từ nơ
+    const ribbons = el("g", { id: "ribbons", class: "ribbon-group" });
+    ribbons.appendChild(el("path", { d: "M 238 516 Q 232 580 244 624", fill: "none", stroke: "#a8c8e8", "stroke-width": 11, "stroke-linecap": "round" }));
+    ribbons.appendChild(el("path", { d: "M 282 516 Q 288 574 272 612", fill: "none", stroke: "#bcd9f2", "stroke-width": 11, "stroke-linecap": "round" }));
+    svg.appendChild(ribbons);
+
+    // Nơ trắng to
+    const bow = el("g", { id: "bow", class: "bow-group" });
+    bow.appendChild(el("ellipse", { cx: 216, cy: 502, rx: 36, ry: 23, fill: "#ffffff", stroke: "#e0e0e0", "stroke-width": 2, transform: "rotate(-20 216 502)" }));
+    bow.appendChild(el("ellipse", { cx: 302, cy: 502, rx: 36, ry: 23, fill: "#ffffff", stroke: "#e0e0e0", "stroke-width": 2, transform: "rotate(20 302 502)" }));
+    bow.appendChild(el("polygon", { points: "244,518 274,518 267,580 259,564 251,580", fill: "#ffffff", stroke: "#e0e0e0", "stroke-width": 2, "stroke-linejoin": "round" }));
+    bow.appendChild(el("circle", { cx: 259, cy: 505, r: 13, fill: "#ffffff", stroke: "#e0e0e0", "stroke-width": 2 }));
+    svg.appendChild(bow);
 
     giftBtn.addEventListener("click", () => {
       if (started) return;
       started = true;
       giftBtn.disabled = true;
-      giftBtn.textContent = "Đang nở...";
-      heads.forEach((h, i) => {
+      giftBtn.textContent = "Đang vẽ...";
+      svg.classList.add("go");
+      flowers.forEach((f, fi) => {
         setTimeout(() => {
-          h.classList.add("bloomed");
           bloomed += 1;
           bloomCountEl.textContent = bloomed;
-          if (bloomed === heads.length) {
+          if (bloomed === flowers.length) {
             flowerMsg.classList.remove("hidden");
             confettiRain();
             giftBtn.textContent = "Đã tặng xong 💐";
           }
-        }, i * 450);
+        }, 1100 + fi * 350 + f.petals * 60 + 600);
       });
     });
 
