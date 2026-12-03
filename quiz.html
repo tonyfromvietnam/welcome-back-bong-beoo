@@ -16,8 +16,8 @@
   </nav>
 
   <div class="wrapper">
-    <h2 class="question">Hiểu nhau bao nhiêu?</h2>
-    <p class="sub">6 câu hỏi nhỏ, lấy từ những cuộc trò chuyện của hai đứa. Trả lời đúng là được một trái tim.</p>
+    <h2 class="question">Ai nói câu này?</h2>
+    <p class="sub">6 câu nói thật trong đoạn chat của hai đứa. Đoán xem câu này là Béooo nói hay Trònnn nói. Trả lời đúng là được một trái tim.</p>
     <p class="score">Tim: <span id="quizScore">0</span> / 6</p>
     <div id="quiz"></div>
     <div id="quizResult" class="hidden">
@@ -34,40 +34,40 @@
   <script>
     const questions = [
       {
-        q: "Biệt danh Sumo Español là của ai?",
-        options: ["Trònnn", "Béooo", "Cả hai", "Không ai cả"],
-        answer: 0,
-        tease: "Sai rồi, Sumo Español là Trònnn."
-      },
-      {
-        q: "Trònnn mua đồ làm gì cho các em?",
-        options: ["Đồ làm bánh", "Đồ chơi", "Sách vở", "Quần áo"],
-        answer: 0,
-        tease: "Sai rồi, là đồ làm bánh cho các em."
-      },
-      {
-        q: "Trònnn hay gọi Béooo là gì?",
-        options: ["Béooo", "Trònnn", "Chị đẹp", "Cô bé"],
-        answer: 0,
-        tease: "Sai rồi, Trònnn gọi Béooo là Béooo."
-      },
-      {
-        q: "Béooo hay gọi Trònnn là gì?",
-        options: ["Béooo", "Trònnn", "Chị đẹp", "Cô bé"],
+        q: "“T hết tiềnnnn huhu”",
+        options: ["Béooo", "Trònnn"],
         answer: 1,
-        tease: "Sai rồi, Béooo gọi Trònnn là Trònnn."
+        tease: "Sai rồi, câu này là Trònnn nói, sau khi mua máy tính mới đó."
       },
       {
-        q: "Trònnn vừa mua gì mà kêu hết tiền?",
-        options: ["Một chiếc váy", "Máy tính mới", "Vé máy bay", "Một con mèo"],
-        answer: 1,
-        tease: "Sai rồi, là máy tính mới, mua để đi phỏng vấn đó."
+        q: "“Béooo mămmmm”",
+        options: ["Béooo", "Trònnn"],
+        answer: 0,
+        tease: "Sai rồi, câu này là Béooo nói."
       },
       {
-        q: "Trònnn nhắn “11:11 t nhớ ịiii” lúc mấy giờ?",
-        options: ["10:10", "11:11", "12:12", "00:00"],
+        q: "“Cảm giác sau này nhất định phải giàu”",
+        options: ["Béooo", "Trònnn"],
         answer: 1,
-        tease: "Sai rồi, là 11:11, giờ ước đó."
+        tease: "Sai rồi, câu này là Trònnn nói."
+      },
+      {
+        q: "“Livestream cho t 1 hôm mà được hẳn 1 cái máy tính mới”",
+        options: ["Béooo", "Trònnn"],
+        answer: 0,
+        tease: "Sai rồi, câu này là Béooo trêu Trònnn đó."
+      },
+      {
+        q: "“T iuuuu ị béo đấyyy”",
+        options: ["Béooo", "Trònnn"],
+        answer: 1,
+        tease: "Sai rồi, câu này là Trònnn nói với Béooo đó."
+      },
+      {
+        q: "“Hnay Béooo sẽ đi ngụ sớmm”",
+        options: ["Béooo", "Trònnn"],
+        answer: 0,
+        tease: "Sai rồi, câu này là Béooo nói."
       }
     ];
 
@@ -116,7 +116,7 @@
         } else {
           showResult();
         }
-      }, 1400);
+      }, 1600);
     }
 
     function showResult() {
@@ -126,15 +126,15 @@
       const title = document.getElementById("quizResultTitle");
       const text = document.getElementById("quizResultText");
       if (score === 6) {
-        title.textContent = "6 / 6 — Hiểu nhau quá rồi.";
+        title.textContent = "6 / 6 — Nghe giọng là biết ai rồi.";
         text.textContent = "Trònnn giỏi quá, đúng hết luôn. Thưởng một cái ôm nhé.";
         confettiRain();
       } else if (score >= 4) {
-        title.textContent = score + " / 6 — Hiểu nhau kha khá rồi.";
+        title.textContent = score + " / 6 — Nghe cũng gần đúng rồi.";
         text.textContent = "Cũng gần đúng hết, chỉ thiếu một chút thôi. Chơi lại nhé?";
       } else {
-        title.textContent = score + " / 6 — Còn phải nói chuyện nhiều hơn nữa.";
-        text.textContent = "Không sao, mình nói chuyện thêm là hiểu nhau ngay thôi.";
+        title.textContent = score + " / 6 — Hai đứa nói giống nhau quá à?";
+        text.textContent = "Không sao, mình nói chuyện thêm là phân biệt được ngay thôi.";
       }
     }
 

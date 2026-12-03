@@ -9,9 +9,9 @@ Website quà tặng Trònnn, biệt danh Sumo Español, nhân ngày em quay lạ
 ## Các trang
 
 1. **Quà tặng** (`index.html`) — “Bônggg Béooo về rồi, đi chơi với Béooo náa”, nút Không chạy trốn, bấm Có thì bắt đủ 10 trái tim, có pháo tim.
-2. **Hiểu nhau bao nhiêu?** (`quiz.html`) — Quiz 6 câu lấy từ những cuộc trò chuyện của hai đứa: Sumo Español là Trònnn, đồ làm bánh cho các em, Trònnn gọi Béooo là Béooo, Béooo gọi Trònnn là Trònnn, máy tính mới mua để đi phỏng vấn, và 11:11. Trả lời đúng được một trái tim, đúng hết thì có mưa tim.
+2. **Hiểu nhau bao nhiêu?** (`quiz.html`) — Trò chơi “Ai nói câu này?” với 6 câu nói thật trong đoạn chat của hai đứa, đoán xem là Béooo hay Trònnn nói. Trả lời đúng được một trái tim, đúng hết thì có mưa tim.
 3. **Thư 11:11** (`letter.html`) — Bấm vào phong bì để mở thư, thư hiện ra từng chữ một, đồng hồ 11:11 nhấp nháy, có 2 khung chờ gắn ảnh của hai đứa.
-4. **Tặng hoa** (`flowers.html`) — Bó hoa cẩm tú cầu xanh nước biển, màu Cinderella, thêm hoa trắng. Bấm nút là bó hoa nở từng bông một, bấm vào từng bông thì bông rung và rơi cánh, cánh hoa rơi nhẹ trên nền.
+4. **Tặng hoa** (`flowers.html`) — Bó hoa theo mẫu: giấy gói trắng, cẩm tú cầu xanh nước biển màu Cinderella, hoa hồng trắng, lá bạch đàn, nơ trắng to và ruy băng xanh nhạt. Bó hoa đung đưa nhẹ, cánh hoa rơi trên nền, bấm nút là hoa nở từng bông, bấm vào từng bông thì bông rung và bay tim.
 
 ## File
 

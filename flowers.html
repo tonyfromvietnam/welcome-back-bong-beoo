@@ -18,11 +18,23 @@
 
   <div class="wrapper">
     <h2 class="question">Tặng hoa cho Trònnn</h2>
-    <p class="sub">Cẩm tú cầu xanh nước biển, màu Cinderella, thêm hoa trắng cho bó hoa. Bấm nút để bó hoa nở ra nhé.</p>
+    <p class="sub">Bó hoa màu trắng, cẩm tú cầu xanh nước biển màu Cinderella, hoa hồng trắng, lá bạch đàn, thắt nơ trắng to. Bấm nút để bó hoa nở ra, bấm vào từng bông hoa để xem nó rung rinh nhé.</p>
     <p class="score">Đã nở: <span id="bloomCount">0</span> / 7 bông</p>
 
     <div class="bouquet" id="bouquet">
+      <div class="eucalyptus left"></div>
+      <div class="eucalyptus right"></div>
+      <div class="hydrangea big h1"></div>
+      <div class="hydrangea big h2"></div>
+      <div class="hydrangea big h3"></div>
+      <div class="rose r1"></div>
+      <div class="rose r2"></div>
+      <div class="rose r3"></div>
+      <div class="rose r4"></div>
       <div class="wrap"></div>
+      <div class="ribbon rb1"></div>
+      <div class="ribbon rb2"></div>
+      <div class="ribbon rb3"></div>
       <div class="bow">
         <span class="bow-loop left"></span>
         <span class="bow-loop right"></span>
@@ -33,7 +45,7 @@
     </div>
 
     <button class="yes-btn" id="giftBtn">Tặng hoa cho Trònnn 💐</button>
-    <p class="sub hidden" id="flowerMsg">Bó hoa này là của Trònnn, từ Béooo. Bó hoa màu trắng, cẩm tú cầu xanh nước biển màu Cinderella, thắt nơ trắng to ở dưới nhé.</p>
+    <p class="sub hidden" id="flowerMsg">Bó hoa này là của Trònnn, từ Béooo. Cẩm tú cầu xanh nước biển màu Cinderella, hoa hồng trắng, lá bạch đàn, giấy gói trắng và nơ trắng to nhé.</p>
 
     <div class="btn-group">
       <a class="btn-link" href="letter.html">Đọc thư 11:11</a>
@@ -47,82 +59,64 @@
     const giftBtn = document.getElementById("giftBtn");
     const bloomCountEl = document.getElementById("bloomCount");
     const flowerMsg = document.getElementById("flowerMsg");
+    const blooms = bouquet.querySelectorAll(".hydrangea, .rose");
     let bloomed = 0;
     let started = false;
 
-    // 7 bông: 4 cẩm tú cầu xanh, 3 hoa trắng
-    const flowers = [
-      { type: "hydrangea", color: "#8fb8e8" },
-      { type: "white", color: "#ffffff" },
-      { type: "hydrangea", color: "#a8c8e8" },
-      { type: "hydrangea", color: "#7fb3e0" },
-      { type: "white", color: "#ffffff" },
-      { type: "hydrangea", color: "#a8c8e8" },
-      { type: "white", color: "#ffffff" }
-    ];
-
-    function makeHydrangea(color) {
-      const head = document.createElement("div");
-      head.className = "hydrangea";
-      for (let i = 0; i < 18; i++) {
+    // Tạo từng cánh nhỏ cho mỗi cụm cẩm tú cầu
+    bouquet.querySelectorAll(".hydrangea").forEach(head => {
+      for (let i = 0; i < 22; i++) {
         const dot = document.createElement("span");
         dot.className = "floret";
-        dot.style.background = color;
-        const angle = (i / 18) * Math.PI * 2;
-        const r = 22 + (i % 3) * 8;
-        dot.style.left = 34 + Math.cos(angle) * r + "px";
-        dot.style.top = 34 + Math.sin(angle) * r + "px";
+        const shades = ["#7fb3e0", "#8fb8e8", "#a8c8e8", "#6ea8dd"];
+        dot.style.background = shades[i % shades.length];
+        const angle = (i / 22) * Math.PI * 2;
+        const r = 26 + (i % 3) * 10;
+        dot.style.left = 44 + Math.cos(angle) * r + "px";
+        dot.style.top = 44 + Math.sin(angle) * r + "px";
         head.appendChild(dot);
       }
-      return head;
-    }
+    });
 
-    function makeWhiteFlower() {
-      const head = document.createElement("div");
-      head.className = "white-flower";
-      for (let i = 0; i < 5; i++) {
-        const petal = document.createElement("span");
-        petal.className = "petal";
-        petal.style.transform = "rotate(" + (i * 72) + "deg) translateY(-18px)";
-        head.appendChild(petal);
+    // Lá bạch đàn: những lá tròn xám xanh dọc theo cành
+    bouquet.querySelectorAll(".eucalyptus").forEach(sprig => {
+      for (let i = 0; i < 7; i++) {
+        const leaf = document.createElement("span");
+        leaf.className = "eu-leaf";
+        leaf.style.top = (i * 14) + "px";
+        leaf.style.left = (i % 2 === 0 ? 0 : 14) + "px";
+        sprig.appendChild(leaf);
       }
-      const center = document.createElement("span");
-      center.className = "flower-center";
-      head.appendChild(center);
-      return head;
-    }
+    });
 
-    function bloomOne(i) {
-      const stem = document.createElement("div");
-      stem.className = "stem";
-      const f = flowers[i];
-      const head = f.type === "hydrangea" ? makeHydrangea(f.color) : makeWhiteFlower();
-      stem.appendChild(head);
-      stem.style.left = (12 + i * 12) + "%";
-      stem.style.animationDelay = (i * 0.15) + "s";
-      bouquet.appendChild(stem);
-      // Bấm vào một bông thì bông đó rung nhẹ và rơi vài cánh
-      head.addEventListener("click", () => {
-        head.classList.remove("shake");
-        void head.offsetWidth;
-        head.classList.add("shake");
+    // Bấm vào một bông hoa thì bông đó rung và bay tim
+    blooms.forEach(b => {
+      b.addEventListener("click", () => {
+        b.classList.remove("shake");
+        void b.offsetWidth;
+        b.classList.add("shake");
         burstHearts();
       });
-      bloomed += 1;
-      bloomCountEl.textContent = bloomed;
-      if (bloomed === flowers.length) {
-        flowerMsg.classList.remove("hidden");
-        confettiRain();
-      }
-    }
+    });
 
     giftBtn.addEventListener("click", () => {
       if (started) return;
       started = true;
       giftBtn.disabled = true;
       giftBtn.textContent = "Đang nở...";
-      flowers.forEach((_, i) => setTimeout(() => bloomOne(i), i * 450));
-      setTimeout(() => { giftBtn.textContent = "Đã tặng xong 💐"; }, flowers.length * 450);
+      bouquet.classList.add("blooming");
+      blooms.forEach((b, i) => {
+        setTimeout(() => {
+          b.classList.add("bloomed");
+          bloomed += 1;
+          bloomCountEl.textContent = bloomed;
+          if (bloomed === blooms.length) {
+            flowerMsg.classList.remove("hidden");
+            confettiRain();
+            giftBtn.textContent = "Đã tặng xong 💐";
+          }
+        }, i * 450);
+      });
     });
 
     // Cánh hoa rơi nhẹ trên nền
