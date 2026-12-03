@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tặng hoa cho Trònnn — Quà tặng Bông Beoo</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="flowers.css">
 </head>
 <body>
   <canvas id="confetti"></canvas>
@@ -18,32 +19,30 @@
 
   <div class="wrapper">
     <h2 class="question">Tặng hoa cho Trònnn</h2>
-    <p class="sub">Bó hoa màu trắng, cẩm tú cầu xanh nước biển màu Cinderella, hoa hồng trắng, lá bạch đàn, thắt nơ trắng to. Bấm nút để bó hoa nở ra, bấm vào từng bông hoa để xem nó rung rinh nhé.</p>
+    <p class="sub">Bó hoa màu trắng, cẩm tú cầu xanh nước biển màu Cinderella, hoa hồng trắng, lá bạch đàn, nơ trắng to. Bấm nút để bó hoa nở ra, bấm vào từng bông hoa để xem nó rung rinh nhé.</p>
     <p class="score">Đã nở: <span id="bloomCount">0</span> / 7 bông</p>
 
-    <div class="bouquet" id="bouquet">
-      <div class="eucalyptus left"></div>
-      <div class="eucalyptus right"></div>
-      <div class="bstem s1"></div>
-      <div class="bstem s2"></div>
-      <div class="bstem s3"></div>
-      <div class="hydrangea big h1"></div>
-      <div class="hydrangea big h2"></div>
-      <div class="hydrangea big h3"></div>
-      <div class="rose r1"></div>
-      <div class="rose r2"></div>
-      <div class="rose r3"></div>
-      <div class="rose r4"></div>
-      <div class="wrap"></div>
-      <div class="ribbon rb1"></div>
-      <div class="ribbon rb2"></div>
-      <div class="ribbon rb3"></div>
-      <div class="bow">
-        <span class="bow-loop left"></span>
-        <span class="bow-loop right"></span>
-        <span class="bow-knot"></span>
-        <span class="bow-tail left"></span>
-        <span class="bow-tail right"></span>
+    <div class="bouquet-scene" id="scene">
+      <div class="bq-stem s1"></div>
+      <div class="bq-stem s2"></div>
+      <div class="bq-stem s3"></div>
+      <div class="bq-head bq-hydrangea h1"></div>
+      <div class="bq-head bq-hydrangea h2"></div>
+      <div class="bq-head bq-hydrangea h3"></div>
+      <div class="bq-head bq-rose r1"></div>
+      <div class="bq-head bq-rose r2"></div>
+      <div class="bq-head bq-rose r3"></div>
+      <div class="bq-head bq-rose r4"></div>
+      <div class="bq-wrap"></div>
+      <div class="bq-ribbon rb1"></div>
+      <div class="bq-ribbon rb2"></div>
+      <div class="bq-ribbon rb3"></div>
+      <div class="bq-bow">
+        <span class="loop left"></span>
+        <span class="loop right"></span>
+        <span class="knot"></span>
+        <span class="tail left"></span>
+        <span class="tail right"></span>
       </div>
     </div>
 
@@ -58,46 +57,99 @@
 
   <script src="effects.js"></script>
   <script>
-    const bouquet = document.getElementById("bouquet");
+    const scene = document.getElementById("scene");
     const giftBtn = document.getElementById("giftBtn");
     const bloomCountEl = document.getElementById("bloomCount");
     const flowerMsg = document.getElementById("flowerMsg");
-    const blooms = bouquet.querySelectorAll(".hydrangea, .rose");
+    const heads = scene.querySelectorAll(".bq-head");
     let bloomed = 0;
     let started = false;
 
-    // Tạo từng cánh nhỏ cho mỗi cụm cẩm tú cầu
-    bouquet.querySelectorAll(".hydrangea").forEach(head => {
-      for (let i = 0; i < 22; i++) {
-        const dot = document.createElement("span");
-        dot.className = "floret";
-        const shades = ["#7fb3e0", "#8fb8e8", "#a8c8e8", "#6ea8dd"];
-        dot.style.background = shades[i % shades.length];
-        const angle = (i / 22) * Math.PI * 2;
-        const r = 26 + (i % 3) * 10;
-        dot.style.left = 44 + Math.cos(angle) * r + "px";
-        dot.style.top = 44 + Math.sin(angle) * r + "px";
-        head.appendChild(dot);
+    const blues = ["#6ea8dd", "#7fb3e0", "#8fb8e8", "#a8c8e8"];
+
+    // Cẩm tú cầu: nhiều bông nhỏ xếp thành vòm, mỗi bông 4 cánh
+    scene.querySelectorAll(".bq-hydrangea").forEach(head => {
+      const positions = [];
+      for (let ring = 0; ring < 3; ring++) {
+        const count = 5 + ring * 3;
+        const radius = 18 + ring * 24;
+        for (let i = 0; i < count; i++) {
+          const angle = (i / count) * Math.PI * 2 + ring * 0.5;
+          positions.push({
+            x: 85 + Math.cos(angle) * radius,
+            y: 62 + Math.sin(angle) * radius * 0.75,
+            size: 26 - ring * 3
+          });
+        }
       }
+      positions.push({ x: 85, y: 62, size: 28 });
+      positions.forEach((p, idx) => {
+        const floret = document.createElement("div");
+        floret.className = "floret";
+        floret.style.left = (p.x - p.size / 2) + "px";
+        floret.style.top = (p.y - p.size / 2) + "px";
+        floret.style.width = p.size + "px";
+        floret.style.height = p.size + "px";
+        for (let k = 0; k < 4; k++) {
+          const petal = document.createElement("i");
+          petal.style.background = "linear-gradient(to top, " + blues[idx % blues.length] + ", #c3d9ef)";
+          petal.style.transform = "rotate(" + (k * 90) + "deg) translateY(-7px)";
+          floret.appendChild(petal);
+        }
+        const center = document.createElement("b");
+        floret.appendChild(center);
+        head.appendChild(floret);
+      });
     });
 
-    // Lá bạch đàn: những lá tròn xám xanh dọc theo cành
-    bouquet.querySelectorAll(".eucalyptus").forEach(sprig => {
-      for (let i = 0; i < 7; i++) {
-        const leaf = document.createElement("span");
-        leaf.className = "eu-leaf";
-        leaf.style.top = (i * 14) + "px";
-        leaf.style.left = (i % 2 === 0 ? 0 : 14) + "px";
-        sprig.appendChild(leaf);
+    // Hồng trắng: 3 lớp cánh xoáy quanh tâm vàng nhạt
+    scene.querySelectorAll(".bq-rose").forEach(head => {
+      for (let layer = 0; layer < 2; layer++) {
+        const count = layer === 0 ? 5 : 4;
+        for (let i = 0; i < count; i++) {
+          const petal = document.createElement("span");
+          petal.className = "rose-petal " + (layer === 0 ? "outer" : "mid");
+          petal.style.transform = "rotate(" + (i * (360 / count) + layer * 30) + "deg) translateY(-12px)";
+          head.appendChild(petal);
+        }
       }
+      const center = document.createElement("span");
+      center.className = "rose-center";
+      head.appendChild(center);
+    });
+
+    // Lá bạch đàn dọc theo cành
+    [[90, 18], [130, 30], [170, 16], [210, 32], [250, 18]].forEach(([top, left]) => {
+      const leaf = document.createElement("span");
+      leaf.className = "bq-leaf";
+      leaf.style.top = top + "px";
+      leaf.style.left = left + "px";
+      scene.appendChild(leaf);
+    });
+    [[90, 18], [130, 30], [170, 16], [210, 32], [250, 18]].forEach(([top, right]) => {
+      const leaf = document.createElement("span");
+      leaf.className = "bq-leaf";
+      leaf.style.top = top + "px";
+      leaf.style.right = right + "px";
+      scene.appendChild(leaf);
+    });
+
+    // Đốm sáng lấp lánh quanh hoa
+    [[60, 120], [90, 300], [140, 40], [170, 340], [110, 200]].forEach(([top, left], i) => {
+      const s = document.createElement("span");
+      s.className = "sparkle";
+      s.style.top = top + "px";
+      s.style.left = left + "px";
+      s.style.animationDelay = (i * 0.4) + "s";
+      scene.appendChild(s);
     });
 
     // Bấm vào một bông hoa thì bông đó rung và bay tim
-    blooms.forEach(b => {
-      b.addEventListener("click", () => {
-        b.classList.remove("shake");
-        void b.offsetWidth;
-        b.classList.add("shake");
+    heads.forEach(h => {
+      h.addEventListener("click", () => {
+        h.classList.remove("shake");
+        void h.offsetWidth;
+        h.classList.add("shake");
         burstHearts();
       });
     });
@@ -107,13 +159,12 @@
       started = true;
       giftBtn.disabled = true;
       giftBtn.textContent = "Đang nở...";
-      bouquet.classList.add("blooming");
-      blooms.forEach((b, i) => {
+      heads.forEach((h, i) => {
         setTimeout(() => {
-          b.classList.add("bloomed");
+          h.classList.add("bloomed");
           bloomed += 1;
           bloomCountEl.textContent = bloomed;
-          if (bloomed === blooms.length) {
+          if (bloomed === heads.length) {
             flowerMsg.classList.remove("hidden");
             confettiRain();
             giftBtn.textContent = "Đã tặng xong 💐";
