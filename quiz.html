@@ -12,18 +12,19 @@
     <a href="index.html">Quà tặng</a>
     <a href="quiz.html" class="active">Hiểu nhau bao nhiêu?</a>
     <a href="letter.html">Thư 11:11</a>
+    <a href="flowers.html">Tặng hoa</a>
   </nav>
 
   <div class="wrapper">
     <h2 class="question">Hiểu nhau bao nhiêu?</h2>
-    <p class="sub">5 câu hỏi nhỏ, lấy từ những cuộc trò chuyện của hai đứa. Trả lời đúng là được một trái tim.</p>
-    <p class="score">Tim: <span id="quizScore">0</span> / 5</p>
+    <p class="sub">6 câu hỏi nhỏ, lấy từ những cuộc trò chuyện của hai đứa. Trả lời đúng là được một trái tim.</p>
+    <p class="score">Tim: <span id="quizScore">0</span> / 6</p>
     <div id="quiz"></div>
     <div id="quizResult" class="hidden">
       <h2 class="question" id="quizResultTitle"></h2>
       <p class="sub" id="quizResultText"></p>
       <div class="btn-group">
-        <a class="btn-link" href="letter.html">Đọc thư 11:11</a>
+        <a class="btn-link" href="flowers.html">Tặng hoa cho Tronn</a>
         <a class="btn-link" href="index.html">Chơi lại từ đầu</a>
       </div>
     </div>
@@ -33,10 +34,28 @@
   <script>
     const questions = [
       {
-        q: "Biệt danh của Phuong trong đoạn chat của hai đứa là gì?",
-        options: ["Sumo Español", "Bé Bự", "Chị Google", "Cô Giáo"],
+        q: "Biệt danh Sumo Español là của ai?",
+        options: ["Phuong", "Dinh", "Cả hai", "Không ai cả"],
         answer: 0,
-        tease: "Sai rồi, là Sumo Español mà."
+        tease: "Sai rồi, Sumo Español là Phuong."
+      },
+      {
+        q: "Phuong là Tronn hay Béooo?",
+        options: ["Tronn", "Béooo", "Cả hai", "Không phải cả hai"],
+        answer: 0,
+        tease: "Sai rồi, Phuong là Tronn."
+      },
+      {
+        q: "Dinh là ai trong hai đứa?",
+        options: ["Tronn", "Béooo", "Sumo Español", "Chị Google"],
+        answer: 1,
+        tease: "Sai rồi, Dinh là Béooo."
+      },
+      {
+        q: "Dinh hay gọi Phuong là gì?",
+        options: ["Béooo", "Tronn", "Chị đẹp", "Cô bé"],
+        answer: 1,
+        tease: "Sai rồi, Dinh gọi Phuong là Tronn."
       },
       {
         q: "Phuong vừa mua gì mà kêu hết tiền?",
@@ -45,22 +64,10 @@
         tease: "Sai rồi, là máy tính mới, mua để đi phỏng vấn đó."
       },
       {
-        q: "Phuong mua đồ làm gì cho các em?",
-        options: ["Đồ làm bánh", "Đồ chơi", "Sách vở", "Quần áo"],
-        answer: 0,
-        tease: "Sai rồi, là đồ làm bánh cho các em."
-      },
-      {
         q: "Phuong nhắn “11:11 t nhớ ịiii” lúc mấy giờ?",
         options: ["10:10", "11:11", "12:12", "00:00"],
         answer: 1,
         tease: "Sai rồi, là 11:11, giờ ước đó."
-      },
-      {
-        q: "Dinh hay gọi Phuong là gì?",
-        options: ["Chị đẹp", "Béooo", "Bạn cùng phòng", "Cô bé"],
-        answer: 1,
-        tease: "Sai rồi, là Béooo."
       }
     ];
 
@@ -118,15 +125,15 @@
       result.classList.remove("hidden");
       const title = document.getElementById("quizResultTitle");
       const text = document.getElementById("quizResultText");
-      if (score === 5) {
-        title.textContent = "5 / 5 — Hiểu nhau quá rồi.";
-        text.textContent = "Béooo giỏi quá, đúng hết luôn. Thưởng một cái ôm nhé.";
+      if (score === 6) {
+        title.textContent = "6 / 6 — Hiểu nhau quá rồi.";
+        text.textContent = "Tronn giỏi quá, đúng hết luôn. Thưởng một cái ôm nhé.";
         confettiRain();
-      } else if (score >= 3) {
-        title.textContent = score + " / 5 — Hiểu nhau kha khá rồi.";
+      } else if (score >= 4) {
+        title.textContent = score + " / 6 — Hiểu nhau kha khá rồi.";
         text.textContent = "Cũng gần đúng hết, chỉ thiếu một chút thôi. Chơi lại nhé?";
       } else {
-        title.textContent = score + " / 5 — Còn phải nói chuyện nhiều hơn nữa.";
+        title.textContent = score + " / 6 — Còn phải nói chuyện nhiều hơn nữa.";
         text.textContent = "Không sao, mình nói chuyện thêm là hiểu nhau ngay thôi.";
       }
     }

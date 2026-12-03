@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tặng hoa cho Tronn — Quà tặng Bông Beoo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <canvas id="petals"></canvas>
+  <nav class="nav">
+    <a href="index.html">Quà tặng</a>
+    <a href="quiz.html">Hiểu nhau bao nhiêu?</a>
+    <a href="letter.html">Thư 11:11</a>
+    <a href="flowers.html" class="active">Tặng hoa</a>
+  </nav>
+
+  <div class="wrapper">
+    <h2 class="question">Tặng hoa cho Tronn</h2>
+    <p class="sub">Cẩm tú cầu xanh nước biển, màu Cinderella, thêm hoa trắng cho bó hoa. Bấm nút để bó hoa nở ra nhé.</p>
+    <p class="score">Đã nở: <span id="bloomCount">0</span> / 7 bông</p>
+
+    <div class="bouquet" id="bouquet"></div>
+
+    <button class="yes-btn" id="giftBtn">Tặng hoa cho Tronn 💐</button>
+    <p class="sub hidden" id="flowerMsg">Bó hoa này là của Tronn, từ Béooo. Cẩm tú cầu xanh nước biển, màu Cinderella, thêm hoa trắng cho đủ đầy nhé.</p>
+
+    <div class="btn-group">
+      <a class="btn-link" href="letter.html">Đọc thư 11:11</a>
+      <a class="btn-link" href="index.html">Về trang đầu</a>
+    </div>
+  </div>
+
+  <script src="effects.js"></script>
+  <script>
+    const bouquet = document.getElementById("bouquet");
+    const giftBtn = document.getElementById("giftBtn");
+    const bloomCountEl = document.getElementById("bloomCount");
+    const flowerMsg = document.getElementById("flowerMsg");
+    let bloomed = 0;
+    let started = false;
+
+    // 7 bông: 4 cẩm tú cầu xanh, 3 hoa trắng
+    const flowers = [
+      { type: "hydrangea", color: "#8fb8e8" },
+      { type: "white", color: "#ffffff" },
+      { type: "hydrangea", color: "#a8c8e8" },
+      { type: "hydrangea", color: "#7fb3e0" },
+      { type: "white", color: "#ffffff" },
+      { type: "hydrangea", color: "#a8c8e8" },
+      { type: "white", color: "#ffffff" }
+    ];
+
+    function makeHydrangea(color) {
+      const head = document.createElement("div");
+      head.className = "hydrangea";
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement("span");
+        dot.className = "floret";
+        dot.style.background = color;
+        const angle = (i / 18) * Math.PI * 2;
+        const r = 22 + (i % 3) * 8;
+        dot.style.left = 34 + Math.cos(angle) * r + "px";
+        dot.style.top = 34 + Math.sin(angle) * r + "px";
+        head.appendChild(dot);
+      }
+      return head;
+    }
+
+    function makeWhiteFlower() {
+      const head = document.createElement("div");
+      head.className = "white-flower";
+      for (let i = 0; i < 5; i++) {
+        const petal = document.createElement("span");
+        petal.className = "petal";
+        petal.style.transform = "rotate(" + (i * 72) + "deg) translateY(-18px)";
+        head.appendChild(petal);
+      }
+      const center = document.createElement("span");
+      center.className = "flower-center";
+      head.appendChild(center);
+      return head;
+    }
+
+    function bloomOne(i) {
+      const stem = document.createElement("div");
+      stem.className = "stem";
+      const f = flowers[i];
+      const head = f.type === "hydrangea" ? makeHydrangea(f.color) : makeWhiteFlower();
+      stem.appendChild(head);
+      stem.style.left = (12 + i * 12) + "%";
+      stem.style.animationDelay = (i * 0.15) + "s";
+      bouquet.appendChild(stem);
+      // Bấm vào một bông thì bông đó rung nhẹ và rơi vài cánh
+      head.addEventListener("click", () => {
+        head.classList.remove("shake");
+        void head.offsetWidth;
+        head.classList.add("shake");
+        burstHearts();
+      });
+      bloomed += 1;
+      bloomCountEl.textContent = bloomed;
+      if (bloomed === flowers.length) {
+        flowerMsg.classList.remove("hidden");
+        confettiRain();
+      }
+    }
+
+    giftBtn.addEventListener("click", () => {
+      if (started) return;
+      started = true;
+      giftBtn.disabled = true;
+      giftBtn.textContent = "Đang nở...";
+      flowers.forEach((_, i) => setTimeout(() => bloomOne(i), i * 450));
+      setTimeout(() => { giftBtn.textContent = "Đã tặng xong 💐"; }, flowers.length * 450);
+    });
+
+    // Cánh hoa rơi nhẹ trên nền
+    const petalCanvas = document.getElementById("petals");
+    const pctx = petalCanvas.getContext("2d");
+    petalCanvas.width = window.innerWidth;
+    petalCanvas.height = window.innerHeight;
+    const petals = Array.from({ length: 24 }, () => ({
+      x: Math.random() * petalCanvas.width,
+      y: Math.random() * petalCanvas.height,
+      s: 6 + Math.random() * 8,
+      vy: 0.4 + Math.random() * 0.8,
+      vx: (Math.random() - 0.5) * 0.6,
+      blue: Math.random() > 0.4
+    }));
+    function drawPetals() {
+      pctx.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
+      petals.forEach(p => {
+        p.y += p.vy;
+        p.x += p.vx;
+        if (p.y > petalCanvas.height) { p.y = -10; p.x = Math.random() * petalCanvas.width; }
+        pctx.beginPath();
+        pctx.ellipse(p.x, p.y, p.s, p.s * 0.6, 0.5, 0, Math.PI * 2);
+        pctx.fillStyle = p.blue ? "rgba(168, 200, 232, 0.7)" : "rgba(255, 255, 255, 0.8)";
+        pctx.fill();
+      });
+      requestAnimationFrame(drawPetals);
+    }
+    drawPetals();
+  </script>
+</body>
+</html>
