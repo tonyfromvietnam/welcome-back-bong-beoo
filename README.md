@@ -1,15 +1,15 @@
 # Quà tặng Bông Beoo
 
-Website quà tặng Tronn (Uyen Phuong Le, biệt danh Sumo Español) nhân ngày em quay lại London, làm theo kiểu file Valentine cũ: nền hồng, thẻ trắng, nút Không chạy trốn, bấm Có thì chơi game bắt tim.
+Website quà tặng Trònnn, biệt danh Sumo Español, nhân ngày em quay lại London, làm theo kiểu file Valentine cũ: nền hồng, thẻ trắng, nút Không chạy trốn, bấm Có thì chơi game bắt tim.
 
-Đúng vai nhé: Dinh là Béooo, Phuong là Tronn, Sumo Español là biệt danh của Phuong.
+Đúng vai nhé: Béooo là người tặng, Trònnn là người nhận, Sumo Español là biệt danh của Trònnn.
 
 **Xem live tại đây:** https://tonyfromvietnam.github.io/welcome-back-bong-beoo/
 
 ## Các trang
 
 1. **Quà tặng** (`index.html`) — “Bônggg Béooo về rồi, đi chơi với Béooo náa”, nút Không chạy trốn, bấm Có thì bắt đủ 10 trái tim, có pháo tim.
-2. **Hiểu nhau bao nhiêu?** (`quiz.html`) — Quiz 6 câu lấy từ những cuộc trò chuyện của hai đứa: Sumo Español là Phuong, Phuong là Tronn, Dinh là Béooo, Dinh gọi Phuong là Tronn, máy tính mới mua để đi phỏng vấn, và 11:11. Trả lời đúng được một trái tim, đúng hết thì có mưa tim.
+2. **Hiểu nhau bao nhiêu?** (`quiz.html`) — Quiz 6 câu lấy từ những cuộc trò chuyện của hai đứa: Sumo Español là Trònnn, đồ làm bánh cho các em, Trònnn gọi Béooo là Béooo, Béooo gọi Trònnn là Trònnn, máy tính mới mua để đi phỏng vấn, và 11:11. Trả lời đúng được một trái tim, đúng hết thì có mưa tim.
 3. **Thư 11:11** (`letter.html`) — Bấm vào phong bì để mở thư, thư hiện ra từng chữ một, đồng hồ 11:11 nhấp nháy, có 2 khung chờ gắn ảnh của hai đứa.
 4. **Tặng hoa** (`flowers.html`) — Bó hoa cẩm tú cầu xanh nước biển, màu Cinderella, thêm hoa trắng. Bấm nút là bó hoa nở từng bông một, bấm vào từng bông thì bông rung và rơi cánh, cánh hoa rơi nhẹ trên nền.
 
@@ -22,4 +22,4 @@ Website quà tặng Tronn (Uyen Phuong Le, biệt danh Sumo Español) nhân ngà
 
 ## Ảnh
 
-Chưa gắn ảnh thật của hai đứa vào web, vì ảnh trong Messenger không tải ra được và thư viện ảnh của Dinh đang trống. Gửi 2 tấm ảnh vào thư mục `photos/` với tên `anh-chung-1.jpg` và `anh-chung-2.jpg`, mình sẽ gắn vào trang Thư 11:11.
+Chưa gắn ảnh thật của hai đứa vào web, vì ảnh trong Messenger không tải ra được và thư viện ảnh của Béooo đang trống. Gửi 2 tấm ảnh vào thư mục `photos/` với tên `anh-chung-1.jpg` và `anh-chung-2.jpg`, mình sẽ gắn vào trang Thư 11:11.
