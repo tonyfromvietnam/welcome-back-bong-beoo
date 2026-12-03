@@ -50,6 +50,7 @@ function spawnHeart() {
       clearInterval(heartTimer);
       gameScreen.classList.add("hidden");
       finalScreen.classList.remove("hidden");
+      if (typeof confettiRain === "function") confettiRain();
     }
   });
   gameArea.appendChild(heart);

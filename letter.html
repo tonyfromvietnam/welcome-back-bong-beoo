@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thư 11:11 — Quà tặng Bông Beoo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <nav class="nav">
+    <a href="index.html">Quà tặng</a>
+    <a href="quiz.html">Hiểu nhau bao nhiêu?</a>
+    <a href="letter.html" class="active">Thư 11:11</a>
+  </nav>
+
+  <div class="wrapper">
+    <h2 class="question">Thư 11:11</h2>
+    <p class="sub">Bấm vào phong bì để mở thư nhé.</p>
+    <div class="envelope" id="envelope">💌<br>Bấm để mở</div>
+    <p class="clock" id="clock">11:11</p>
+    <p class="letter" id="letter"></p>
+
+    <div class="photo-slots">
+      <div class="photo-slot">
+        <span>Ảnh của hai đứa — tấm 1</span>
+        <small>Gửi mình 2 tấm ảnh, mình gắn vào đây nhé.</small>
+      </div>
+      <div class="photo-slot">
+        <span>Ảnh của hai đứa — tấm 2</span>
+        <small>Ảnh chụp chung, hoặc ảnh em thích nhất.</small>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <a class="btn-link" href="quiz.html">Chơi lại quiz</a>
+      <a class="btn-link" href="index.html">Về trang đầu</a>
+    </div>
+  </div>
+
+  <script src="effects.js"></script>
+  <script>
+    const letterText = "Gửi Béooo,\n\n11:11, anh ước một điều: em về London bình an, máy tính mới chạy ngon để đi phỏng vấn, và sau này hai đứa mình nhất định phải giàu như em nói.\n\nCảm ơn em đã mua đồ làm bánh cho các em, đã nhắn “t nhớ ịiii” lúc 11:11, và đã ở đây.\n\nChào mừng em về, Sumo Español của anh.";
+    const letterEl = document.getElementById("letter");
+    const envelope = document.getElementById("envelope");
+    let opened = false;
+
+    envelope.addEventListener("click", () => {
+      if (opened) return;
+      opened = true;
+      envelope.textContent = "Đã mở rồi nè";
+      envelope.classList.add("opened");
+      burstHearts();
+      let i = 0;
+      const timer = setInterval(() => {
+        letterEl.textContent = letterText.slice(0, i);
+        i += 1;
+        if (i > letterText.length) clearInterval(timer);
+      }, 30);
+    });
+
+    // Đồng hồ 11:11 nhấp nháy nhẹ
+    const clock = document.getElementById("clock");
+    setInterval(() => {
+      clock.style.opacity = clock.style.opacity === "0.4" ? "1" : "0.4";
+    }, 800);
+  </script>
+</body>
+</html>

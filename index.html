@@ -3,13 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chào mừng Bong Beoo về nhà</title>
+  <title>Quà tặng Bông Beoo</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <canvas id="confetti"></canvas>
+  <nav class="nav">
+    <a href="index.html" class="active">Quà tặng</a>
+    <a href="quiz.html">Hiểu nhau bao nhiêu?</a>
+    <a href="letter.html">Thư 11:11</a>
+  </nav>
+
   <div class="wrapper" id="screen-ask">
     <h2 class="question">Bônggg Béooo về rồi, đi chơi với Béooo náa</h2>
-    <p class="sub">Sumo Español đã về tới London rồi đó.</p>
+    <p class="sub">Quà tặng Bông Beoo — từ Sumo Español của anh.</p>
     <img class="gif" alt="gif" src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZGFjZHJjejdtZ3RmNnU1dDNpcXl4MDBoaG9tODQ5Z3E3czNwY2J6cCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Q6WPVzFU8LcBWWgQE1/giphy.gif">
     <div class="btn-group">
       <button class="yes-btn" id="yesBtn">Có</button>
@@ -29,8 +36,13 @@
     <p class="sub">Đi ăn gì ngon nhé, anh mời.</p>
     <img class="gif" alt="gif" src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnpwZGZzOWZjajQ3d3hvbHU2aXpxNzlubzMwM3d1YW9zcHlkYTZ1ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/CPV50y81xO8YVha95V/giphy.gif">
     <p class="sub">— Từ người nhớ em nhất ở London —</p>
+    <div class="btn-group">
+      <a class="btn-link" href="quiz.html">Chơi tiếp: Hiểu nhau bao nhiêu?</a>
+      <a class="btn-link" href="letter.html">Đọc thư 11:11</a>
+    </div>
   </div>
 
+  <script src="effects.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

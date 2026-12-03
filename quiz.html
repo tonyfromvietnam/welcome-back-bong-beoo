@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hiểu nhau bao nhiêu? — Quà tặng Bông Beoo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <nav class="nav">
+    <a href="index.html">Quà tặng</a>
+    <a href="quiz.html" class="active">Hiểu nhau bao nhiêu?</a>
+    <a href="letter.html">Thư 11:11</a>
+  </nav>
+
+  <div class="wrapper">
+    <h2 class="question">Hiểu nhau bao nhiêu?</h2>
+    <p class="sub">5 câu hỏi nhỏ, lấy từ những cuộc trò chuyện của hai đứa. Trả lời đúng là được một trái tim.</p>
+    <p class="score">Tim: <span id="quizScore">0</span> / 5</p>
+    <div id="quiz"></div>
+    <div id="quizResult" class="hidden">
+      <h2 class="question" id="quizResultTitle"></h2>
+      <p class="sub" id="quizResultText"></p>
+      <div class="btn-group">
+        <a class="btn-link" href="letter.html">Đọc thư 11:11</a>
+        <a class="btn-link" href="index.html">Chơi lại từ đầu</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="effects.js"></script>
+  <script>
+    const questions = [
+      {
+        q: "Biệt danh của Phuong trong đoạn chat của hai đứa là gì?",
+        options: ["Sumo Español", "Bé Bự", "Chị Google", "Cô Giáo"],
+        answer: 0,
+        tease: "Sai rồi, là Sumo Español mà."
+      },
+      {
+        q: "Phuong vừa mua gì mà kêu hết tiền?",
+        options: ["Một chiếc váy", "Máy tính mới", "Vé máy bay", "Một con mèo"],
+        answer: 1,
+        tease: "Sai rồi, là máy tính mới, mua để đi phỏng vấn đó."
+      },
+      {
+        q: "Phuong mua đồ làm gì cho các em?",
+        options: ["Đồ làm bánh", "Đồ chơi", "Sách vở", "Quần áo"],
+        answer: 0,
+        tease: "Sai rồi, là đồ làm bánh cho các em."
+      },
+      {
+        q: "Phuong nhắn “11:11 t nhớ ịiii” lúc mấy giờ?",
+        options: ["10:10", "11:11", "12:12", "00:00"],
+        answer: 1,
+        tease: "Sai rồi, là 11:11, giờ ước đó."
+      },
+      {
+        q: "Dinh hay gọi Phuong là gì?",
+        options: ["Chị đẹp", "Béooo", "Bạn cùng phòng", "Cô bé"],
+        answer: 1,
+        tease: "Sai rồi, là Béooo."
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+    const quizEl = document.getElementById("quiz");
+    const scoreEl = document.getElementById("quizScore");
+
+    function renderQuestion() {
+      const item = questions[current];
+      quizEl.innerHTML = "";
+      const title = document.createElement("h3");
+      title.className = "quiz-q";
+      title.textContent = "Câu " + (current + 1) + ": " + item.q;
+      quizEl.appendChild(title);
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => answer(i, btn));
+        quizEl.appendChild(btn);
+      });
+    }
+
+    function answer(i, btn) {
+      const item = questions[current];
+      const buttons = quizEl.querySelectorAll(".quiz-btn");
+      buttons.forEach(b => b.disabled = true);
+      if (i === item.answer) {
+        score += 1;
+        scoreEl.textContent = score;
+        btn.classList.add("correct");
+        burstHearts();
+      } else {
+        btn.classList.add("wrong");
+        buttons[item.answer].classList.add("correct");
+        const note = document.createElement("p");
+        note.className = "sub";
+        note.textContent = item.tease;
+        quizEl.appendChild(note);
+      }
+      setTimeout(() => {
+        current += 1;
+        if (current < questions.length) {
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      }, 1400);
+    }
+
+    function showResult() {
+      quizEl.classList.add("hidden");
+      const result = document.getElementById("quizResult");
+      result.classList.remove("hidden");
+      const title = document.getElementById("quizResultTitle");
+      const text = document.getElementById("quizResultText");
+      if (score === 5) {
+        title.textContent = "5 / 5 — Hiểu nhau quá rồi.";
+        text.textContent = "Béooo giỏi quá, đúng hết luôn. Thưởng một cái ôm nhé.";
+        confettiRain();
+      } else if (score >= 3) {
+        title.textContent = score + " / 5 — Hiểu nhau kha khá rồi.";
+        text.textContent = "Cũng gần đúng hết, chỉ thiếu một chút thôi. Chơi lại nhé?";
+      } else {
+        title.textContent = score + " / 5 — Còn phải nói chuyện nhiều hơn nữa.";
+        text.textContent = "Không sao, mình nói chuyện thêm là hiểu nhau ngay thôi.";
+      }
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
