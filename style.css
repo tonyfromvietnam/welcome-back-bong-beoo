@@ -178,3 +178,21 @@ body { flex-direction: column; }
 .bow-loop { width: 60px; height: 46px; }
 .bow-knot { width: 26px; height: 24px; top: 14px; }
 .bow-tail { width: 22px; height: 42px; top: 40px; }
+
+/* Gom hoa lại thành một bó duy nhất: hoa chụm vào giữa, cành chụm xuống giấy gói */
+.bouquet .wrap { width: 230px; height: 160px; }
+.bstem { position: absolute; bottom: 140px; width: 4px; height: 90px; background: #5a9e6f; border-radius: 4px; z-index: 1; transform-origin: bottom center; }
+.bstem.s1 { left: 40%; transform: rotate(10deg); }
+.bstem.s2 { left: 50%; }
+.bstem.s3 { left: 60%; transform: rotate(-10deg); }
+.hydrangea.big.h1 { left: 18%; top: 78px; }
+.hydrangea.big.h2 { left: 37%; top: 48px; }
+.hydrangea.big.h3 { left: 56%; top: 82px; }
+.rose.r1 { left: 28%; top: 138px; }
+.rose.r2 { left: 46%; top: 152px; }
+.rose.r3 { left: 62%; top: 132px; }
+.rose.r4 { left: 36%; top: 172px; }
+.eucalyptus.left { left: 6%; }
+.eucalyptus.right { right: 6%; }
+.bow { bottom: 132px; }
+.ribbon { bottom: 92px; }
