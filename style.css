@@ -90,13 +90,56 @@ button:focus { outline: none; }
   background: #fff0f3;
 }
 
-.heart {
+/* Game bắt cookie dough: viên bột màu be, có vụn socola */
+.dough {
   position: absolute;
-  font-size: 32px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   cursor: pointer;
   user-select: none;
+  background:
+    radial-gradient(circle at 30% 30%, #6b4226 0 3px, transparent 4px),
+    radial-gradient(circle at 68% 24%, #6b4226 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 60% 66%, #6b4226 0 3px, transparent 4px),
+    radial-gradient(circle at 26% 68%, #6b4226 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 48% 48%, #f3d9a4 0 55%, #e3b96f 100%);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
   animation: float 1.2s ease-in-out infinite alternate;
 }
+
+/* Nhân vật Trònnn kiểu chuột con, đứng cạnh game */
+.phuong-buddy { margin-top: 16px; }
+.phuong-buddy .speech {
+  display: inline-block;
+  background: #fff;
+  border: 2px solid #ffb3c1;
+  border-radius: 16px;
+  padding: 8px 14px;
+  font-weight: bold;
+  color: #d6336c;
+  position: relative;
+  margin-bottom: 4px;
+}
+.phuong-buddy .speech::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  margin-left: -8px;
+  border: 8px solid transparent;
+  border-top-color: #ffb3c1;
+  border-bottom: 0;
+}
+.phuong-buddy .mouse { width: 120px; height: 120px; display: block; margin: 6px auto 0; }
+.phuong-buddy .buddy-name { font-size: 14px; color: #888; margin: 4px 0 0; }
+.phuong-buddy.happy .mouse { animation: buddyJump 0.6s ease; }
+@keyframes buddyJump {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-14px) rotate(-4deg); }
+  70% { transform: translateY(0) rotate(3deg); }
+}
+
 
 @keyframes float {
   from { transform: translateY(0); }

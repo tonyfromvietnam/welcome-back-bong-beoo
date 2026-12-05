@@ -7,7 +7,21 @@ const gameArea = document.querySelector("#gameArea");
 const scoreEl = document.querySelector("#score");
 
 let score = 0;
-let heartTimer = null;
+let doughTimer = null;
+const buddy = document.querySelector("#phuongBuddy");
+const speech = document.querySelector("#speech");
+let speechTimer = null;
+
+function buddyCheer() {
+  if (!buddy) return;
+  buddy.classList.remove("happy");
+  void buddy.offsetWidth;
+  buddy.classList.add("happy");
+  const cheers = ["Ngon quáaa!", "Thêm một viên nữa!", "Cookie Doughhh!"];
+  speech.textContent = cheers[Math.floor(Math.random() * cheers.length)];
+  clearTimeout(speechTimer);
+  speechTimer = setTimeout(() => { speech.textContent = "Cookie Doughhh"; }, 1200);
+}
 
 // No button runs away, same as the Valentine page
 noBtn.addEventListener("mouseover", () => {
@@ -22,7 +36,7 @@ noBtn.addEventListener("mouseover", () => {
   noBtn.style.top = randomY + "px";
 });
 
-// Yes goes to the heart-catching game
+// Yes goes to the cookie-dough-catching game
 yesBtn.addEventListener("click", () => {
   askScreen.classList.add("hidden");
   gameScreen.classList.remove("hidden");
@@ -30,29 +44,31 @@ yesBtn.addEventListener("click", () => {
 });
 
 function startGame() {
-  heartTimer = setInterval(spawnHeart, 700);
+  doughTimer = setInterval(spawnDough, 700);
 }
 
-function spawnHeart() {
+function spawnDough() {
   if (score >= 10) return;
-  const heart = document.createElement("span");
-  heart.className = "heart";
-  heart.textContent = "💗";
-  const maxX = gameArea.clientWidth - 40;
-  const maxY = gameArea.clientHeight - 40;
-  heart.style.left = Math.floor(Math.random() * maxX) + "px";
-  heart.style.top = Math.floor(Math.random() * maxY) + "px";
-  heart.addEventListener("click", () => {
+  const dough = document.createElement("span");
+  dough.className = "dough";
+  dough.setAttribute("role", "button");
+  dough.setAttribute("aria-label", "cookie dough");
+  const maxX = gameArea.clientWidth - 44;
+  const maxY = gameArea.clientHeight - 44;
+  dough.style.left = Math.floor(Math.random() * maxX) + "px";
+  dough.style.top = Math.floor(Math.random() * maxY) + "px";
+  dough.addEventListener("click", () => {
     score += 1;
     scoreEl.textContent = score;
-    heart.remove();
+    dough.remove();
+    buddyCheer();
     if (score >= 10) {
-      clearInterval(heartTimer);
+      clearInterval(doughTimer);
       gameScreen.classList.add("hidden");
       finalScreen.classList.remove("hidden");
       if (typeof confettiRain === "function") confettiRain();
     }
   });
-  gameArea.appendChild(heart);
-  setTimeout(() => heart.remove(), 1800);
+  gameArea.appendChild(dough);
+  setTimeout(() => dough.remove(), 1800);
 }
