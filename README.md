@@ -20,6 +20,14 @@ Website quà tặng Trònnn, biệt danh Sumo Español, nhân ngày cậu quay l
 - Trang tặng hoa: không còn hiệu ứng vẽ dần (từng lỗi trên Safari iPhone). Bấm nút thì Chính chibi cầm bó cẩm tú cầu đi qua tặng Phương, xong Phương cầm bó hoa.
 - Thư mời đi ăn: mở thư thì hiện hai Chibi Chính và Phương mặc black tie đi ăn Christmas dinner.
 
+## Sửa 5 Dec tối
+
+- Chính chibi không đeo kính (cả 3 bản: thường, cầm hoa, black tie).
+- Hoa nở theo JS: đầu hoa ẩn sẵn, bấm nút thì nở dần từng bông theo đúng nhịp JS, xong mới hiện nút mời.
+- Triển lãm trang đầu thành dải ảnh ngang landscape tự chạy sang hai bên, khung 260x170, ảnh cắt theo tỉ lệ ngang, không còn slideshow dọc.
+- Câu "Đẹp không? Hoa này là của cậu" là Chính nói, Phương chỉ đáp "Đẹp quá!".
+- Thư mời: bấm mở thư thì Phương cầm cookie dough ở đầu trang được thay bằng hai Chibi Chính và Phương mặc black tie.
+
 ## Luồng
 
 Đi một chiều, không quay lại: bắt cookie dough -> quiz (bấm "Câu tiếp theo" để sang câu sau, không tự chuyển) -> tặng hoa -> mở thư mời đi ăn. Không có thanh điều hướng và không có nút quay lại.

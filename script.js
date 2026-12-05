@@ -95,49 +95,23 @@ function spawnDough() {
   setTimeout(() => item.remove(), 1800);
 }
 
-// Triển lãm ảnh: slideshow tự chạy trên trang chủ + lưới ảnh ở màn cuối, cùng một bộ ảnh
+// Triển lãm ảnh: dải ảnh ngang landscape tự chạy sang hai bên + lưới ảnh ở màn cuối, cùng một bộ ảnh
 const slideshowEl = document.querySelector("#slideshow");
-const dotsEl = document.querySelector("#slideDots");
 if (slideshowEl && typeof GALLERY !== "undefined" && GALLERY.length) {
-  GALLERY.forEach((p, i) => {
-    const slide = document.createElement("div");
-    slide.className = "slide" + (i === 0 ? " active" : "");
-    const img = document.createElement("img");
-    img.src = p.src;
-    img.alt = p.alt;
-    const cap = document.createElement("span");
-    cap.className = "slide-cap";
-    cap.textContent = p.alt;
-    slide.appendChild(img);
-    slide.appendChild(cap);
-    slideshowEl.appendChild(slide);
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.setAttribute("aria-label", "Ảnh " + (i + 1));
-    if (i === 0) dot.classList.add("active");
-    dot.addEventListener("click", () => { showSlide(i); restartAuto(); });
-    dotsEl.appendChild(dot);
-  });
-  const slides = slideshowEl.querySelectorAll(".slide");
-  const dots = dotsEl.querySelectorAll("button");
-  let currentSlide = 0, slideTimer = null;
-  function showSlide(n) {
-    slides[currentSlide].classList.remove("active");
-    dots[currentSlide].classList.remove("active");
-    currentSlide = (n + slides.length) % slides.length;
-    slides[currentSlide].classList.add("active");
-    dots[currentSlide].classList.add("active");
+  const track = document.createElement("div");
+  track.className = "slide-track";
+  for (let round = 0; round < 2; round++) {
+    const set = document.createElement("div");
+    set.className = "slide-set";
+    GALLERY.forEach(p => {
+      const img = document.createElement("img");
+      img.src = p.src;
+      img.alt = p.alt;
+      set.appendChild(img);
+    });
+    track.appendChild(set);
   }
-  function restartAuto() {
-    clearInterval(slideTimer);
-    slideTimer = setInterval(() => showSlide(currentSlide + 1), 4200);
-  }
-  slideshowEl.addEventListener("mouseenter", () => clearInterval(slideTimer));
-  slideshowEl.addEventListener("mouseleave", restartAuto);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) clearInterval(slideTimer); else restartAuto();
-  });
-  restartAuto();
+  slideshowEl.appendChild(track);
 }
 const stripEl = document.querySelector("#photoStrip");
 if (stripEl && typeof GALLERY !== "undefined") {
