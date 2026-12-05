@@ -116,7 +116,7 @@ button:focus { outline: none; }
   animation: float 1.2s ease-in-out infinite alternate;
 }
 
-/* Nhân vật Trònnn chibi, đứng cạnh game */
+/* Nhân vật Trònnn chibi, dùng ở tất cả các trang */
 .phuong-buddy { margin-top: 16px; }
 .phuong-buddy .speech {
   display: inline-block;
@@ -146,6 +146,12 @@ button:focus { outline: none; }
   0%, 100% { transform: translateY(0); }
   40% { transform: translateY(-14px) rotate(-4deg); }
   70% { transform: translateY(0) rotate(3deg); }
+}
+.phuong-buddy.angry .mouse { animation: angryShake 0.5s ease; filter: sepia(0.35) hue-rotate(-25deg) saturate(1.5); }
+@keyframes angryShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px) rotate(-3deg); }
+  75% { transform: translateX(6px) rotate(3deg); }
 }
 
 
