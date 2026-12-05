@@ -10,13 +10,6 @@
 <body>
   <canvas id="confetti"></canvas>
   <canvas id="petals"></canvas>
-  <nav class="nav">
-    <a href="index.html">Quà tặng</a>
-    <a href="quiz.html">Hiểu nhau bao nhiêu?</a>
-    <a href="flowers.html" class="active">Tặng hoa</a>
-    <a href="letter.html">Thư mời đi ăn</a>
-  </nav>
-
   <div class="wrapper">
     <h2 class="question">Tặng hoa cho Trònnn</h2>
     <p class="score">Đã nở: <span id="bloomCount">0</span> / 6 bông</p>
@@ -35,8 +28,6 @@
 
     <div class="btn-group">
       <a class="btn-link hidden" id="inviteBtn" href="letter.html">Mở thư mời đi ăn 💌</a>
-      <a class="btn-link" href="quiz.html">Chơi quiz Hiểu nhau</a>
-      <a class="btn-link" href="index.html">Về trang đầu</a>
     </div>
   </div>
 
@@ -74,6 +65,19 @@
         " Q " + c2x.toFixed(1) + " " + c2y.toFixed(1) + " " + cx + " " + cy + " Z";
     }
 
+    // Độ dài đường cong bậc 2, tính bằng cách lấy mẫu - không đo DOM nên không lỗi trên Safari
+    function quadLen(x0, y0, cx, cy, x1, y1) {
+      let L = 0, px = x0, py = y0;
+      for (let t = 0.05; t <= 1.001; t += 0.05) {
+        const u = 1 - t;
+        const x = u * u * x0 + 2 * u * t * cx + t * t * x1;
+        const y = u * u * y0 + 2 * u * t * cy + t * t * y1;
+        L += Math.hypot(x - px, y - py);
+        px = x; py = y;
+      }
+      return L;
+    }
+
     // 6 bông hoa: chỉ cẩm tú cầu xanh biển, xếp thành vòm dày
     const flowers = [
       { cx: 150, cy: 155, petals: 13, len: 68, wid: 21, fill: "#8fb8e8", stroke: "#5b93cc", kind: "hydrangea" },
@@ -91,6 +95,7 @@
     svg.appendChild(leafLayer);
     svg.appendChild(flowerLayer);
 
+    const headGroups = [];
     flowers.forEach((f, fi) => {
       // Cành: từ bông hoa cong xuống, chụm vào giấy gói
       const midX = (f.cx + 259) / 2 + (f.cx < 259 ? -14 : 14);
@@ -101,7 +106,7 @@
       });
       stem.style.setProperty("--d", (0.2 + fi * 0.15) + "s");
       stemLayer.appendChild(stem);
-      const stemLen = stem.getTotalLength();
+      const stemLen = quadLen(f.cx, f.cy + 10, midX, 480, 259, 660) + 4;
       stem.style.strokeDasharray = stemLen;
       stem.style.strokeDashoffset = stemLen;
 
@@ -118,7 +123,7 @@
         });
         petal.style.setProperty("--d", (1.1 + fi * 0.35 + i * 0.06) + "s");
         g.appendChild(petal);
-        const petalLen = petal.getTotalLength();
+        const petalLen = Math.ceil(2.2 * f.len) + 12;
         petal.style.strokeDasharray = petalLen;
         petal.style.strokeDashoffset = petalLen;
       }
@@ -130,7 +135,7 @@
       });
       center.style.setProperty("--d", (1.1 + fi * 0.35 + f.petals * 0.06) + "s");
       g.appendChild(center);
-      const centerLen = center.getTotalLength();
+      const centerLen = Math.ceil(2 * Math.PI * 10) + 6;
       center.style.strokeDasharray = centerLen;
       center.style.strokeDashoffset = centerLen;
       g.addEventListener("click", () => {
@@ -140,30 +145,31 @@
         burstHearts();
       });
       flowerLayer.appendChild(g);
+      headGroups.push(g);
     });
 
     // Giấy gói trắng
     const wrap = el("g", { id: "wrap", class: "wrap-group" });
     wrap.appendChild(el("polygon", {
-      points: "128,498 390,498 340,724 178,724",
+      points: "128,440 390,440 340,724 178,724",
       fill: "#ffffff", stroke: "#e0e0e0", "stroke-width": 2, "stroke-linejoin": "round"
     }));
-    wrap.appendChild(el("path", { d: "M 200 498 L 232 724", fill: "none", stroke: "#eeeeee", "stroke-width": 2 }));
-    wrap.appendChild(el("path", { d: "M 318 498 L 286 724", fill: "none", stroke: "#eeeeee", "stroke-width": 2 }));
+    wrap.appendChild(el("path", { d: "M 200 440 L 232 724", fill: "none", stroke: "#eeeeee", "stroke-width": 2 }));
+    wrap.appendChild(el("path", { d: "M 318 440 L 286 724", fill: "none", stroke: "#eeeeee", "stroke-width": 2 }));
     svg.appendChild(wrap);
 
     // Ruy băng xanh nhạt buông từ nơ
     const ribbons = el("g", { id: "ribbons", class: "ribbon-group" });
-    ribbons.appendChild(el("path", { d: "M 238 516 Q 232 580 244 624", fill: "none", stroke: "#a8c8e8", "stroke-width": 11, "stroke-linecap": "round" }));
-    ribbons.appendChild(el("path", { d: "M 282 516 Q 288 574 272 612", fill: "none", stroke: "#bcd9f2", "stroke-width": 11, "stroke-linecap": "round" }));
+    ribbons.appendChild(el("path", { d: "M 238 458 Q 232 522 244 566", fill: "none", stroke: "#a8c8e8", "stroke-width": 11, "stroke-linecap": "round" }));
+    ribbons.appendChild(el("path", { d: "M 282 458 Q 288 516 272 554", fill: "none", stroke: "#bcd9f2", "stroke-width": 11, "stroke-linecap": "round" }));
     svg.appendChild(ribbons);
 
     // Nơ trắng to
     const bow = el("g", { id: "bow", class: "bow-group" });
-    bow.appendChild(el("ellipse", { cx: 216, cy: 502, rx: 36, ry: 23, fill: "#ffffff", stroke: "#e0e0e0", "stroke-width": 2, transform: "rotate(-20 216 502)" }));
-    bow.appendChild(el("ellipse", { cx: 302, cy: 502, rx: 36, ry: 23, fill: "#ffffff", stroke: "#e0e0e0", "stroke-width": 2, transform: "rotate(20 302 502)" }));
-    bow.appendChild(el("polygon", { points: "244,518 274,518 267,580 259,564 251,580", fill: "#ffffff", stroke: "#e0e0e0", "stroke-width": 2, "stroke-linejoin": "round" }));
-    bow.appendChild(el("circle", { cx: 259, cy: 505, r: 13, fill: "#ffffff", stroke: "#e0e0e0", "stroke-width": 2 }));
+    bow.appendChild(el("ellipse", { cx: 216, cy: 444, rx: 36, ry: 23, fill: "#ffffff", stroke: "#e0e0e0", "stroke-width": 2, transform: "rotate(-20 216 444)" }));
+    bow.appendChild(el("ellipse", { cx: 302, cy: 444, rx: 36, ry: 23, fill: "#ffffff", stroke: "#e0e0e0", "stroke-width": 2, transform: "rotate(20 302 444)" }));
+    bow.appendChild(el("polygon", { points: "244,460 274,460 267,522 259,506 251,522", fill: "#ffffff", stroke: "#e0e0e0", "stroke-width": 2, "stroke-linejoin": "round" }));
+    bow.appendChild(el("circle", { cx: 259, cy: 447, r: 13, fill: "#ffffff", stroke: "#e0e0e0", "stroke-width": 2 }));
     svg.appendChild(bow);
 
     giftBtn.addEventListener("click", () => {
@@ -172,10 +178,12 @@
       giftBtn.disabled = true;
       giftBtn.textContent = "Đang vẽ...";
       svg.classList.add("go");
-      flowers.forEach((f, fi) => {
+      const headGroups = [];
+    flowers.forEach((f, fi) => {
         setTimeout(() => {
           bloomed += 1;
           bloomCountEl.textContent = bloomed;
+          headGroups[fi].classList.add("bloomed");
           if (bloomed === flowers.length) {
             flowerMsg.classList.remove("hidden");
             document.getElementById("inviteBtn").classList.remove("hidden");

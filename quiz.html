@@ -8,13 +8,6 @@
 </head>
 <body>
   <canvas id="confetti"></canvas>
-  <nav class="nav">
-    <a href="index.html">Quà tặng</a>
-    <a href="quiz.html" class="active">Hiểu nhau bao nhiêu?</a>
-    <a href="flowers.html">Tặng hoa</a>
-    <a href="letter.html">Thư mời đi ăn</a>
-  </nav>
-
   <div class="wrapper">
     <h2 class="question">Ai nói câu này?</h2>
     <p class="sub">6 câu nói thật trong đoạn chat của hai đứa. Đoán xem câu này là Chính nói hay Phương nói. Trả lời đúng là được 1 cookie dough.</p>
@@ -30,7 +23,6 @@
       <p class="sub" id="quizResultText"></p>
       <div class="btn-group">
         <a class="btn-link" href="flowers.html">Tặng hoa cho Trònnn</a>
-        <a class="btn-link" href="index.html">Chơi lại từ đầu</a>
       </div>
     </div>
   </div>
@@ -142,14 +134,18 @@
         note.textContent = item.tease;
         quizEl.appendChild(note);
       }
-      setTimeout(() => {
+      const nextBtn = document.createElement("button");
+      nextBtn.className = "quiz-btn quiz-next";
+      nextBtn.textContent = current === questions.length - 1 ? "Xem kết quả" : "Câu tiếp theo";
+      nextBtn.addEventListener("click", () => {
         current += 1;
         if (current < questions.length) {
           renderQuestion();
         } else {
           showResult();
         }
-      }, 1600);
+      });
+      quizEl.appendChild(nextBtn);
     }
 
     function showResult() {

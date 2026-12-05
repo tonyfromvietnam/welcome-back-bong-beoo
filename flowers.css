@@ -290,3 +290,5 @@
 #bouquetSvg .flower-head { cursor: pointer; transform-box: fill-box; transform-origin: center; }
 #bouquetSvg .flower-head.shake { animation: svg-shake 0.5s ease; }
 @keyframes svg-shake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+
+#bouquetSvg .flower-head.bloomed { filter: drop-shadow(0 0 8px rgba(126, 180, 230, 0.9)); }

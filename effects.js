@@ -54,3 +54,38 @@ function animate() {
   });
   if (particles.length > 0) requestAnimationFrame(animate);
 }
+
+// Tim bay nền trên mọi trang
+(function floatingHearts() {
+  const wrap = document.createElement("div");
+  wrap.className = "float-hearts";
+  wrap.setAttribute("aria-hidden", "true");
+  const hearts = ["💗", "💖", "✨", "🌸"];
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement("span");
+    el.textContent = hearts[i % hearts.length];
+    el.style.left = (4 + Math.random() * 92) + "%";
+    el.style.animationDuration = (9 + Math.random() * 9) + "s";
+    el.style.animationDelay = (-Math.random() * 14) + "s";
+    el.style.fontSize = (14 + Math.random() * 14) + "px";
+    wrap.appendChild(el);
+  }
+  document.body.appendChild(wrap);
+})();
+
+// Vệt tim lấp lánh theo con trỏ (chỉ máy tính)
+if (window.matchMedia("(pointer: fine)").matches) {
+  let lastTrail = 0;
+  document.addEventListener("pointermove", (e) => {
+    const now = Date.now();
+    if (now - lastTrail < 90) return;
+    lastTrail = now;
+    const s = document.createElement("span");
+    s.className = "trail-heart";
+    s.textContent = Math.random() > 0.5 ? "💗" : "✨";
+    s.style.left = e.clientX + "px";
+    s.style.top = e.clientY + "px";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 900);
+  });
+}

@@ -261,3 +261,64 @@ body { flex-direction: column; }
 .gallery-title { color: #d6336c; margin: 18px 0 10px; }
 .photo-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0 0 18px; }
 .photo-strip img { width: 100%; border-radius: 12px; display: block; box-shadow: 0 4px 10px rgba(0,0,0,0.12); }
+
+/* ---- Hiệu ứng wow dùng chung ---- */
+.wrapper { z-index: 2; animation: pageIn 0.6s ease both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+.question {
+  background: linear-gradient(90deg, #d6336c, #ff8fab, #d6336c);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+@keyframes shine { to { background-position: 200% center; } }
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 4px 10px rgba(0,0,0,0.2), 0 0 0 0 rgba(76,175,80,0.45); }
+  50% { box-shadow: 0 4px 10px rgba(0,0,0,0.2), 0 0 0 10px rgba(76,175,80,0); }
+}
+.yes-btn { animation: glowPulse 2.2s ease-in-out infinite; }
+.btn-link { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.btn-link:hover { transform: scale(1.05); box-shadow: 0 6px 16px rgba(214, 51, 108, 0.4); }
+
+.float-hearts { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.float-hearts span { position: absolute; bottom: -40px; opacity: 0.5; animation: floatUp linear infinite; }
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(-6deg); opacity: 0; }
+  10% { opacity: 0.55; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(-105vh) rotate(8deg); opacity: 0; }
+}
+
+.trail-heart { position: fixed; z-index: 20; pointer-events: none; font-size: 14px; animation: trailFade 0.9s ease-out forwards; }
+@keyframes trailFade {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -90%) scale(0.4) rotate(20deg); }
+}
+
+.phuong-buddy .mouse { animation: buddyBob 3s ease-in-out infinite; }
+@keyframes buddyBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+.envelope { animation: envWiggle 2.4s ease-in-out infinite; }
+@keyframes envWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }
+.envelope.opened { animation: none; }
+
+.quiz-btn:active { transform: scale(0.97); }
+.quiz-btn.correct { animation: correctPop 0.5s ease; }
+@keyframes correctPop { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
+.quiz-next { background: #d6336c; color: white; border-color: #d6336c; text-align: center; }
+
+/* ---- Triển lãm ảnh: slideshow tự chạy với hiệu ứng Ken Burns ---- */
+.slideshow { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; margin: 18px 0 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); background: #fff0f3; }
+.slideshow .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; pointer-events: none; }
+.slideshow .slide.active { opacity: 1; pointer-events: auto; }
+.slideshow .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slideshow .slide.active img { animation: kenburns 5s ease-out forwards; }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.12) translate(-1.5%, -1.5%); } }
+.slideshow .slide-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 12px 8px; background: linear-gradient(transparent, rgba(0,0,0,0.55)); color: #fff; font-size: 14px; text-align: left; }
+.slide-dots { display: flex; gap: 6px; justify-content: center; margin: 8px 0 4px; }
+.slide-dots button { width: 8px; height: 8px; border-radius: 50%; padding: 0; background: #ffb3c1; border: none; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease; }
+.slide-dots button.active { background: #d6336c; transform: scale(1.3); }
