@@ -1,6 +1,6 @@
 # Quà tặng Bông Beoo
 
-Website quà tặng Trònnn, biệt danh Sumo Español, nhân ngày cậu quay lại London, làm theo kiểu file Valentine cũ: nền hồng, thẻ trắng, nút Không chạy trốn, bấm Có thì chơi game bắt tim.
+Website quà tặng Trònnn, biệt danh Sumo Español, nhân ngày cậu quay lại London, làm theo kiểu file Valentine cũ: nền là ảnh thật của hai đứa, thẻ trắng, nút Không chạy trốn, bấm Có thì chơi game bắt cookie dough và kem.
 
 Đúng vai nhé: Béooo là người tặng, Trònnn là người nhận, Sumo Español là biệt danh của Trònnn.
 
@@ -8,14 +8,13 @@ Website quà tặng Trònnn, biệt danh Sumo Español, nhân ngày cậu quay l
 
 ## Các trang
 
-1. **Quà tặng** (`index.html`) — “Bônggg Béooo về rồi, đi chơi với Béooo náa”, nút Không chạy trốn, bấm Có thì bắt đủ 10 trái tim, có pháo tim.
-2. **Hiểu nhau bao nhiêu?** (`quiz.html`) — Trò chơi “Ai nói câu này?” với 6 câu nói thật trong đoạn chat của hai đứa, đoán xem là Béooo hay Trònnn nói. Trả lời đúng được một trái tim, đúng hết thì có mưa tim.
-3. **Thư 11:11** (`letter.html`) — Bấm vào phong bì để mở thư, thư hiện ra từng chữ một, đồng hồ 11:11 nhấp nháy, có 2 khung chờ gắn ảnh của hai đứa.
-4. **Tặng hoa** (`flowers.html`, `flowers.css`) — Bó hoa vẽ bằng SVG theo ý tưởng “Bouquet animation” của jessestewart trên CodePen: cành và từng cánh hoa được vẽ dần bằng hiệu ứng stroke-dashoffset rồi tô màu hiện ra, giấy gói trắng, nơ trắng to, ruy băng xanh nhạt. Cẩm tú cầu xanh nước biển, hồng trắng, lá bạch đàn.
+1. **Quà tặng** (`index.html`) — “Bônggg Béooo về rồi, đi chơi với Béooo náa”, nút Không chạy trốn, bấm Có thì bắt đủ 10 món cookie dough và kem, có pháo tim.
+2. **Hiểu nhau bao nhiêu?** (`quiz.html`) — Trò chơi “Ai nói câu này?” với 6 câu nói thật trong đoạn chat của hai đứa, đoán xem là Chính hay Phương nói. Trả lời đúng Chibi ăn cookie dough, trả lời sai Chibi vứt cookie dough đi, đúng hết thì có mưa tim.
+3. **Tặng hoa** (`flowers.html`, `flowers.css`) — Bó hoa vẽ bằng SVG theo ý tưởng “Bouquet animation” của jessestewart trên CodePen: cành và từng cánh hoa được vẽ dần bằng hiệu ứng stroke-dashoffset rồi tô màu hiện ra, giấy gói trắng, nơ trắng to, ruy băng xanh nhạt. Chỉ có cẩm tú cầu xanh nước biển, nở xong Chibi cầm bó hoa.
 
 ## File
 
-- `index.html`, `quiz.html`, `letter.html`, `flowers.html` — 4 trang
+- `index.html`, `quiz.html`, `flowers.html` — 3 trang (trang Thư 11:11 đã gỡ)
 - `style.css` — giao diện
 - `script.js` — nút Không chạy trốn và game bắt tim
 - `effects.js` — pháo tim và mưa tim giấy
