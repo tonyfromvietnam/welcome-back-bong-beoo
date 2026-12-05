@@ -36,15 +36,18 @@ function buddyCheer(kind) {
   speechTimer = setTimeout(() => { speech.textContent = "Cookie Doughhh"; }, 1200);
 }
 
-// No button runs away, same as the Valentine page
+// No button runs away, but only inside the cat gif frame
+const askGif = document.querySelector("#screen-ask .gif");
 noBtn.addEventListener("mouseover", () => {
-  const wrapper = askScreen;
-  const wrapperRect = wrapper.getBoundingClientRect();
+  const wrapperRect = askScreen.getBoundingClientRect();
+  const gifRect = askGif.getBoundingClientRect();
   const noBtnRect = noBtn.getBoundingClientRect();
-  const maxX = wrapperRect.width - noBtnRect.width;
-  const maxY = wrapperRect.height - noBtnRect.height;
-  const randomX = Math.min(Math.floor(Math.random() * maxX), maxX);
-  const randomY = Math.min(Math.floor(Math.random() * maxY), maxY);
+  const minX = gifRect.left - wrapperRect.left;
+  const minY = gifRect.top - wrapperRect.top;
+  const maxX = gifRect.right - wrapperRect.left - noBtnRect.width;
+  const maxY = gifRect.bottom - wrapperRect.top - noBtnRect.height;
+  const randomX = minX + Math.random() * Math.max(0, maxX - minX);
+  const randomY = minY + Math.random() * Math.max(0, maxY - minY);
   noBtn.style.left = randomX + "px";
   noBtn.style.top = randomY + "px";
 });

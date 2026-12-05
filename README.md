@@ -13,6 +13,13 @@ Website quà tặng Trònnn, biệt danh Sumo Español, nhân ngày cậu quay l
 3. **Tặng hoa** (`flowers.html`, `flowers.css`) - Bó hoa vẽ bằng SVG theo ý tưởng “Bouquet animation” của jessestewart trên CodePen: 6 bông cẩm tú cầu xanh nước biển xếp thành vòm dày, cành và từng cánh hoa được vẽ dần bằng hiệu ứng stroke-dashoffset rồi tô màu hiện ra, giấy gói trắng, nơ trắng to, ruy băng xanh nhạt. Nở xong Chibi cầm bó hoa, hiện nút “Mở thư mời đi ăn”.
 4. **Thư mời đi ăn** (`letter.html`) - Bấm vào phong bì để mở thư, thư hiện ra từng chữ một, kèm chi tiết buổi Christmas dinner: Boulevard Brasserie, thứ Sáu 18/12/2026 lúc 20:00, và 4 ảnh của hai đứa.
 
+## Chi tiết
+
+- Nút Không chỉ nhảy trong khung gif mèo ở trang đầu, không nhảy xuống dưới.
+- Ảnh xem theo hàng ngang, vuốt sang hai bên, không phải kéo xuống: slideshow trang đầu, lưới ảnh sau game, khung ảnh ở thư mời.
+- Trang tặng hoa: không còn hiệu ứng vẽ dần (từng lỗi trên Safari iPhone). Bấm nút thì Chính chibi cầm bó cẩm tú cầu đi qua tặng Phương, xong Phương cầm bó hoa.
+- Thư mời đi ăn: mở thư thì hiện hai Chibi Chính và Phương mặc black tie đi ăn Christmas dinner.
+
 ## Luồng
 
 Đi một chiều, không quay lại: bắt cookie dough -> quiz (bấm "Câu tiếp theo" để sang câu sau, không tự chuyển) -> tặng hoa -> mở thư mời đi ăn. Không có thanh điều hướng và không có nút quay lại.
