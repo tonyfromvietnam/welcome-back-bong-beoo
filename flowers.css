@@ -1,6 +1,6 @@
 /* Bó hoa kiểu "CSS Blossoming Flowers" (kỹ thuật nở hoa từng cánh):
    cánh hoa là hình blob với gradient, nở ra từ tâm, cành mọc lên, hoa đung đưa nhẹ.
-   Màu: cẩm tú cầu xanh biển, hồng trắng, giấy gói trắng, nơ trắng to. */
+   Màu: chỉ cẩm tú cầu xanh biển, giấy gói trắng, nơ trắng to. */
 
 .bouquet-scene {
   position: relative;
@@ -280,9 +280,9 @@
   animation: svg-draw 0.7s ease-in forwards, svg-fill 0.5s ease forwards;
   animation-delay: var(--d), calc(var(--d) + 0.4s);
 }
-#bouquetSvg.go .wrap-group { animation: fade-in 0.8s ease forwards; animation-delay: 3.4s; }
-#bouquetSvg.go .ribbon-group { animation: fade-in 0.8s ease forwards; animation-delay: 3.8s; }
-#bouquetSvg.go .bow-group { animation: fade-in 0.8s ease forwards; animation-delay: 4.1s; }
+#bouquetSvg.go .wrap-group { animation: fade-in 0.8s ease forwards; animation-delay: 2.8s; }
+#bouquetSvg.go .ribbon-group { animation: fade-in 0.8s ease forwards; animation-delay: 3.2s; }
+#bouquetSvg.go .bow-group { animation: fade-in 0.8s ease forwards; animation-delay: 3.5s; }
 @keyframes svg-draw { to { stroke-dashoffset: 0; } }
 @keyframes svg-fill { to { fill-opacity: 1; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }

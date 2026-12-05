@@ -18,7 +18,7 @@ function buddyCheer(kind) {
   void buddy.offsetWidth;
   buddy.classList.add("happy");
   const doughCheers = ["Ngon quáaa!", "Thêm một viên nữa!", "Cookie Doughhh!"];
-  const creamCheers = ["Kem nữa nè!", "Đỡ ngấy rồi nè!", "Cookie Doughhh!"];
+  const creamCheers = ["Kem nữa!", "Đỡ ngấy rồi!", "Cookie Doughhh!"];
   const cheers = kind === "icecream" ? creamCheers : doughCheers;
   speech.textContent = cheers[Math.floor(Math.random() * cheers.length)];
   clearTimeout(speechTimer);
