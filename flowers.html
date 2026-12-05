@@ -14,6 +14,7 @@
     <a href="index.html">Quà tặng</a>
     <a href="quiz.html">Hiểu nhau bao nhiêu?</a>
     <a href="flowers.html" class="active">Tặng hoa</a>
+    <a href="letter.html">Thư mời đi ăn</a>
   </nav>
 
   <div class="wrapper">
@@ -34,6 +35,7 @@
     <p class="sub hidden" id="flowerMsg">Bó hoa này là của Trònnn, từ Béooo. Toàn cẩm tú cầu xanh nước biển màu Cinderella, giấy gói trắng và nơ trắng to nhé.</p>
 
     <div class="btn-group">
+      <a class="btn-link hidden" id="inviteBtn" href="letter.html">Mở thư mời đi ăn 💌</a>
       <a class="btn-link" href="quiz.html">Chơi quiz Hiểu nhau</a>
       <a class="btn-link" href="index.html">Về trang đầu</a>
     </div>
@@ -165,6 +167,7 @@
           bloomCountEl.textContent = bloomed;
           if (bloomed === flowers.length) {
             flowerMsg.classList.remove("hidden");
+            document.getElementById("inviteBtn").classList.remove("hidden");
             confettiRain();
             giftBtn.textContent = "Đã tặng xong 💐";
             if (flowerBuddy) {
