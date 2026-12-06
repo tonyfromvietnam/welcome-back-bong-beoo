@@ -38,8 +38,17 @@ function buddyCheer(kind) {
 
 // No button runs away, but only inside the cat gif frame
 const askGif = document.querySelector("#screen-ask .gif");
+let noMoved = false;
 noBtn.addEventListener("mouseover", () => {
   const wrapperRect = askScreen.getBoundingClientRect();
+  if (!noMoved) {
+    const noRect = noBtn.getBoundingClientRect();
+    yesBtn.style.marginRight = (noRect.width + 15) + "px";
+    noBtn.style.position = "absolute";
+    noBtn.style.left = (noRect.left - wrapperRect.left) + "px";
+    noBtn.style.top = (noRect.top - wrapperRect.top) + "px";
+    noMoved = true;
+  }
   const gifRect = askGif.getBoundingClientRect();
   const noBtnRect = noBtn.getBoundingClientRect();
   const minX = gifRect.left - wrapperRect.left;

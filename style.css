@@ -25,7 +25,7 @@ body {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
-.hidden { display: none; }
+.hidden { display: none !important; }
 
 .question {
   font-size: 24px;
@@ -50,7 +50,7 @@ body {
 
 .btn-group {
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
   gap: 15px;
 }
 
@@ -78,7 +78,7 @@ button:focus { outline: none; }
 }
 
 .no-btn {
-  position: absolute;
+  position: relative;
   background-color: #ff4d4d;
   color: white;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
